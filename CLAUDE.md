@@ -35,6 +35,7 @@ images/uploads/       Images uploaded through the CMS
 - Escape front matter values in templates with `| escape`.
 - Look: monospace headings, thin rules, compact dated lists, square corners. No cards or shadows.
 - Landing page copy describes qualities and capabilities, not counts or statistics.
+  Keep it understated, and only state experience the owner has confirmed.
 - Use vanilla CSS and the existing variables. No JavaScript framework or npm.
 - The CMS version in `admin/index.html` is pinned with an integrity hash, because that page handles a
   token with write access. Change the version and hash together, and never commit a token.
