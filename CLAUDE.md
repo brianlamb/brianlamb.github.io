@@ -18,7 +18,7 @@ _layouts/post.html    Single post
 _posts/               Posts, named YYYY-MM-DD-slug.md
 blog/index.html       Post list, served at /blog/
 index.html            Landing page: standalone, does not use a layout
-styles.css            All styles, with light and dark colors as variables on :root
+styles.css            All styles; dark only, with colors as variables on :root
 admin/index.html      Loads the CMS
 admin/config.yml      CMS fields and repo settings
 fonts/                IBM Plex Mono and Sans, self-hosted

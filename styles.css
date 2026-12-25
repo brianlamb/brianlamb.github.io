@@ -27,31 +27,18 @@
 }
 
 :root {
-  color-scheme: light dark;
-  --bg: #fafafa;
-  --surface: #f0f1f2;
-  --text: #1c1d1f;
-  --muted: #62666d;
-  --border: #d5d7da;
-  --accent: #0f766e;
-  --code-string: #9a3412;
-  --code-number: #6d28d9;
+  color-scheme: dark;
+  --bg: #121314;
+  --surface: #1b1d1f;
+  --text: #e2e3e5;
+  --muted: #9b9fa6;
+  --border: #34373b;
+  --accent: #5fd0c4;
+  --code-string: #f0a884;
+  --code-number: #c4b5fd;
   --maxw: 760px;
   --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121314;
-    --surface: #1b1d1f;
-    --text: #e2e3e5;
-    --muted: #9b9fa6;
-    --border: #34373b;
-    --accent: #5fd0c4;
-    --code-string: #f0a884;
-    --code-number: #c4b5fd;
-  }
 }
 
 * {
