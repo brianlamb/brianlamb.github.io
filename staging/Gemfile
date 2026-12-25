@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+# The same gem set GitHub Pages uses, so staging matches the live build.
+gem "github-pages", "233"

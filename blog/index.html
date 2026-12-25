@@ -8,7 +8,9 @@ title: Blog
   {% for post in site.posts %}
   <li>
     <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    <span>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% if post.published == false %} · Draft{% endif %}
+    </span>
   </li>
   {% endfor %}
 </ul>

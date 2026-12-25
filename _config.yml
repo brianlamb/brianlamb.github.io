@@ -21,3 +21,4 @@ plugins:
 exclude:
   - CLAUDE.md
   - README.md
+  - staging

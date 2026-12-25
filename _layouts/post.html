@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="post">
   <h1>{{ page.title | escape }}</h1>
-  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.published == false %} · Draft{% endif %}</p>
   <div class="post-body">
 {{ content }}
   </div>
