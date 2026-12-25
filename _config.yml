@@ -1,6 +1,6 @@
 # GitHub Pages builds this site with Jekyll on every push to main.
 title: Brian Lamb
-description: Notes on automation, DevOps, and AI tooling.
+description: Notes on integrations, troubleshooting, and automation.
 url: https://brianlamb.github.io
 timezone: America/New_York
 
