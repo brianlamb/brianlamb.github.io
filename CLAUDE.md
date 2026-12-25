@@ -1,78 +1,57 @@
 # CLAUDE.md
 
-This file provides guidance for AI assistants working on the `brianlamb.github.io` repository.
+Guidance for AI assistants working on `brianlamb.github.io`.
 
-## Project Overview
+## Overview
 
-This is a personal GitHub Pages site for Brian Lamb (`@rocketmanblamb`). It is a minimal static HTML site served directly by GitHub Pages — no build tools, no framework, no package manager.
+Personal landing page and blog, hosted on GitHub Pages. GitHub builds it with Jekyll on every push to
+`main`; there is no custom workflow. Posts are written in a browser editor at `/admin/`
+([Sveltia CMS](https://github.com/sveltia/sveltia-cms), which uses Decap-style config) that commits
+straight to `main`.
 
-The project originally used [Hugo](https://gohugo.io/) as a static site generator but was later simplified to plain HTML.
-
-## Repository Structure
+## Structure
 
 ```
-brianlamb.github.io/
-├── index.html      # Main homepage (only page)
-├── README.md       # Brief project description
-└── CLAUDE.md       # This file
+_config.yml           Jekyll settings; also lists files to keep off the site
+_layouts/default.html Shared page shell for the blog
+_layouts/post.html    Single post
+_posts/               Posts, named YYYY-MM-DD-slug.md
+blog/index.html       Post list, served at /blog/
+index.html            Landing page: standalone, does not use a layout
+styles.css            All styles, with light and dark colors as variables on :root
+admin/index.html      Loads the CMS
+admin/config.yml      CMS fields and repo settings
+images/uploads/       Images uploaded through the CMS
 ```
 
-**Missing file:** `index.html` references `styles.css` but that file does not yet exist in the repository. Any styling changes require creating it.
+## Conventions
 
-## Technology Stack
+- Post front matter: `title`, `date` (YYYY-MM-DD), `published`, and optional `description`, `tags`.
+  If you change these, update `admin/config.yml` and the layouts together.
+- `published: false` hides a post from the site. Jekyll also skips posts dated in the future.
+- Only use plugins GitHub Pages supports; others are ignored by its build.
+- Add new non-site Markdown files to `exclude` in `_config.yml`, or GitHub Pages publishes them.
+- Escape front matter values in templates with `| escape`.
+- Use vanilla CSS and the existing variables. No JavaScript framework or npm.
+- The CMS version in `admin/index.html` is pinned with an integrity hash, because that page handles a
+  token with write access. Change the version and hash together, and never commit a token.
 
-- **HTML5** — only markup language in use
-- **CSS** — referenced via `styles.css` (not yet created)
-- **GitHub Pages** — hosting platform; the `main` branch is served directly at `https://brianlamb.github.io`
-- **No JavaScript framework, build tools, or package manager**
+## Previewing
 
-## Development Workflow
+`index.html` contains Liquid, so opening it directly will not render properly. Build it instead, with the
+Gemfile kept outside the repo:
 
-Because there is no build system, development is straightforward:
+```bash
+mkdir -p /tmp/pages && cd /tmp/pages
+printf "source 'https://rubygems.org'\ngem 'github-pages'\ngem 'webrick'\n" > Gemfile
+bundle install
+BUNDLE_GEMFILE=/tmp/pages/Gemfile bundle exec jekyll serve -s /path/to/repo -d /tmp/pages/site
+```
 
-1. Edit files directly (HTML, CSS, etc.)
-2. Preview locally by opening `index.html` in a browser, or use a simple local server:
-   ```bash
-   python3 -m http.server 8080
-   # then open http://localhost:8080
-   ```
-3. Commit and push to deploy (GitHub Pages serves `main` automatically)
+There are no automated tests or linters.
 
-There are no tests, linters, or CI/CD pipelines configured. Changes go live as soon as they are merged to `main`.
+## Git
 
-## Branching Convention
-
-- `main` — production branch, served by GitHub Pages
-- `claude/<description>-<session-id>` — feature branches used by AI assistants (e.g., `claude/add-claude-documentation-XHWw2`)
-
-When working as an AI assistant:
-- Develop on the designated `claude/` branch
-- Commit with clear, descriptive messages
-- Push with `git push -u origin <branch-name>`
-- Never push directly to `main` without explicit permission
-
-## Conventions and Patterns
-
-### HTML
-- Use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<footer>`)
-- Include `alt` text on all images for accessibility
-- Charset is `UTF-8`
-- External images are loaded via absolute URLs (e.g., from GitHub CDN)
-
-### CSS (when created)
-- The stylesheet should be named `styles.css` and placed at the repository root (already referenced in `index.html`)
-- No CSS framework is currently used; prefer vanilla CSS unless a framework is explicitly requested
-
-### Git
-- Commit messages should be short and imperative (e.g., `Add styles.css`, `Update footer links`)
-- Keep commits focused on a single concern
-
-## Key Facts for AI Assistants
-
-- **No npm/yarn/pnpm** — do not run `npm install` or similar commands
-- **No build step** — HTML and CSS are served as-is; no compilation needed
-- **No tests** — there is no test suite to run or maintain
-- **No linting** — no ESLint, Prettier, Stylelint, or similar tools are configured
-- **styles.css is missing** — if styling work is requested, create this file at the repo root
-- The Hugo logo and GitHub logo in the footer are loaded from external CDN URLs; they do not need to be copied locally
-- Copyright year in the footer currently reads 2023 — update it when making footer changes
+- `main` is live. Do not push to it without explicit permission; work on a `claude/` branch.
+- The CMS commits to `main`, so fetch and merge it before starting work.
+- Short, imperative commit messages.

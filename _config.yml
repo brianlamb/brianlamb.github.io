@@ -1,0 +1,23 @@
+# GitHub Pages builds this site with Jekyll on every push to main.
+title: Brian Lamb
+description: Notes on automation, DevOps, and AI tooling.
+url: https://brianlamb.github.io
+timezone: America/New_York
+
+permalink: /blog/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# Without this, GitHub Pages would publish these as web pages.
+exclude:
+  - CLAUDE.md
+  - README.md

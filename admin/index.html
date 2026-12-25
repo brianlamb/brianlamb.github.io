@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Site editor</title>
+</head>
+<body>
+  <!--
+    This page handles a GitHub token with write access, so the version is pinned
+    and checked by hash. To upgrade, change the version and the hash together.
+  -->
+  <script
+    src="https://unpkg.com/@sveltia/cms@5.7.0/dist/sveltia-cms.js"
+    integrity="sha384-CzSeObiJmvIW9AKOW7Vp1Sobnd2LQiGi4rm6clXrYXPz/wbeKyca5T+Z53aJgYVZ"
+    crossorigin="anonymous"></script>
+  <script>
+    CMS.registerPreviewStyle('/styles.css');
+  </script>
+</body>
+</html>

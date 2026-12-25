@@ -219,3 +219,99 @@ footer a:hover {
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
+
+/* Blog */
+.site-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 0 48px;
+}
+
+.site-nav a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.post-list a:hover {
+  color: var(--accent);
+}
+
+.page-title,
+.post h1 {
+  font-size: clamp(1.9rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 24px;
+}
+
+.post-list li {
+  padding: 14px 0;
+}
+
+.post-list time,
+.post-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.post-list a {
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-list p {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.post {
+  padding-bottom: 40px;
+}
+
+.post-body {
+  font-size: 1.08rem;
+  margin: 32px 0;
+  overflow-wrap: break-word;
+}
+
+.post-body a {
+  color: var(--accent);
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.post-body pre {
+  overflow-x: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.post-body blockquote {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
