@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the staging copy on Cloudflare Pages. The live site does not use this.
+# Builds the staging copy on Cloudflare Workers. The live site does not use this.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

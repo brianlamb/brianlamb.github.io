@@ -21,7 +21,8 @@ index.html            Landing page: standalone, does not use a layout
 styles.css            All styles; dark only, with colors as variables on :root
 admin/index.html      Loads the CMS
 admin/config.yml      CMS fields and repo settings
-staging/              Cloudflare Pages build for the staging copy; not used by the live site
+staging/              Build script for the staging copy; not used by the live site
+wrangler.jsonc        Cloudflare Workers settings for the staging copy
 fonts/                IBM Plex Mono and Sans, self-hosted
 images/uploads/       Images uploaded through the CMS
 ```
@@ -53,7 +54,7 @@ bundle install
 BUNDLE_GEMFILE=/tmp/pages/Gemfile bundle exec jekyll serve -s /path/to/repo -d /tmp/pages/site
 ```
 
-`staging/build.sh` is what Cloudflare Pages runs. It also renders unpublished and future-dated posts, marks
+`staging/build.sh` is the build command for the Cloudflare Worker `brianlamb-staging`. It also renders unpublished and future-dated posts, marks
 unpublished ones "Draft", and leaves out `/admin/`.
 
 There are no automated tests or linters.
