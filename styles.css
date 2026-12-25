@@ -135,32 +135,33 @@ section h2 {
   padding: 4px 0;
 }
 
-.projects {
+.rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.projects li {
+.rows li {
   display: grid;
   grid-template-columns: 14em minmax(0, 1fr) auto;
   gap: 0 16px;
   padding: 7px 0;
 }
 
-.projects a {
+.rows a,
+.rows strong {
   font-family: var(--mono);
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
 }
 
-.projects a:hover,
+.rows a:hover,
 .post-list a:hover {
   text-decoration: underline;
 }
 
-.projects .lang {
+.rows .lang {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.875rem;
@@ -198,6 +199,10 @@ section h2 {
 /* Post */
 .post-meta {
   margin: 0;
+}
+
+.rows + .tags {
+  margin-top: 12px;
 }
 
 .post-body {
@@ -304,11 +309,11 @@ footer a {
 }
 
 @media (max-width: 560px) {
-  .projects li {
+  .rows li {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .projects .desc {
+  .rows .desc {
     grid-row: 2;
     grid-column: 1 / -1;
   }
