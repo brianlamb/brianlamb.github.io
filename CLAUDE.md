@@ -54,8 +54,8 @@ bundle install
 BUNDLE_GEMFILE=/tmp/pages/Gemfile bundle exec jekyll serve -s /path/to/repo -d /tmp/pages/site
 ```
 
-`staging/build.sh` is the build command for the Cloudflare Worker `brianlamb-staging`. It also renders unpublished and future-dated posts, marks
-unpublished ones "Draft", and leaves out `/admin/`.
+`staging/build.sh` is the build command for the Cloudflare Worker `brianlamb-github-io-staging`. It also
+renders unpublished and future-dated posts, marks unpublished ones "Draft", and leaves out `/admin/`.
 
 There are no automated tests or linters.
 

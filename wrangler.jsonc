@@ -1,7 +1,7 @@
 {
   // Cloudflare staging copy only. GitHub Pages hosts the live site and ignores this file.
   // The name must match the Worker's name in the Cloudflare dashboard.
-  "name": "brianlamb-staging",
+  "name": "brianlamb-github-io-staging",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
   "preview_urls": true,
