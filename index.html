@@ -20,15 +20,18 @@
 <body>
   <div class="wrap">
 
+    <nav class="site-nav" aria-label="Site">
+      <a href="/">Brian Lamb</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+
     <header>
-      <p class="eyebrow">Brian Lamb · New York</p>
       <h1>I build tools that automate the boring parts.</h1>
       <p class="tagline">
         Software professional (and yoga instructor) working across automation,
         DevOps, and AI tooling — from browser automations to self-hosted infra.
       </p>
-      <nav class="links">
-        <a href="/blog/">Blog</a>
+      <nav class="links" aria-label="Profiles">
         <a href="https://github.com/brianlamb" rel="me">GitHub</a>
         <a href="https://brianlamb.io" rel="me">Website</a>
         <a href="https://twitter.com/rocketmanblamb" rel="me">Twitter / X</a>
@@ -37,7 +40,7 @@
     </header>
 
     <main>
-      <section class="about" id="about">
+      <section id="about">
         <h2>About</h2>
         <p>
           I’m a software professional based in New York who likes turning
@@ -66,57 +69,38 @@
 
       <section id="projects">
         <h2>Selected Projects</h2>
-        <div class="projects-grid">
-
-          <a class="card" href="https://github.com/brianlamb/wl-studio-ops">
-            <div class="card-head">
-              <h3>wl-studio-ops</h3>
-              <span class="lang">JavaScript</span>
-            </div>
-            <p>WellnessLiving tooling and browser automations for studio operations.</p>
-          </a>
-
-          <a class="card" href="https://github.com/brianlamb/ubuntuVM-autoinstall">
-            <div class="card-head">
-              <h3>ubuntuVM-autoinstall</h3>
-              <span class="lang">YAML</span>
-            </div>
-            <p>Hands-off Ubuntu VM provisioning via autoinstall configuration.</p>
-          </a>
-
-          <a class="card" href="https://github.com/brianlamb/macgo_rsyncgui">
-            <div class="card-head">
-              <h3>macgo_rsyncgui</h3>
-              <span class="lang">Go</span>
-            </div>
-            <p>A simple native macOS GUI wrapper around rsync.</p>
-          </a>
-
-          <a class="card" href="https://github.com/brianlamb/hb_encode.sh">
-            <div class="card-head">
-              <h3>hb_encode.sh</h3>
-              <span class="lang">Shell</span>
-            </div>
-            <p>A HandBrake batch encoding script for streamlining media conversion.</p>
-          </a>
-
-          <a class="card" href="https://github.com/brianlamb/dotvim">
-            <div class="card-head">
-              <h3>dotvim</h3>
-              <span class="lang">Vim Script</span>
-            </div>
-            <p>My personal Vim configuration and editor setup.</p>
-          </a>
-
-          <a class="card" href="https://github.com/brianlamb?tab=repositories">
-            <div class="card-head">
-              <h3>More on GitHub →</h3>
-              <span class="lang">42 repos</span>
-            </div>
-            <p>Experiments, forks, and works in progress across the stack.</p>
-          </a>
-
-        </div>
+        <ul class="projects">
+          <li>
+            <a href="https://github.com/brianlamb/wl-studio-ops">wl-studio-ops</a>
+            <span class="desc">WellnessLiving tooling and browser automations for studio operations.</span>
+            <span class="lang">JavaScript</span>
+          </li>
+          <li>
+            <a href="https://github.com/brianlamb/ubuntuVM-autoinstall">ubuntuVM-autoinstall</a>
+            <span class="desc">Hands-off Ubuntu VM provisioning via autoinstall configuration.</span>
+            <span class="lang">YAML</span>
+          </li>
+          <li>
+            <a href="https://github.com/brianlamb/macgo_rsyncgui">macgo_rsyncgui</a>
+            <span class="desc">A simple native macOS GUI wrapper around rsync.</span>
+            <span class="lang">Go</span>
+          </li>
+          <li>
+            <a href="https://github.com/brianlamb/hb_encode.sh">hb_encode.sh</a>
+            <span class="desc">A HandBrake batch encoding script for streamlining media conversion.</span>
+            <span class="lang">Shell</span>
+          </li>
+          <li>
+            <a href="https://github.com/brianlamb/dotvim">dotvim</a>
+            <span class="desc">My personal Vim configuration and editor setup.</span>
+            <span class="lang">Vim Script</span>
+          </li>
+          <li>
+            <a href="https://github.com/brianlamb?tab=repositories">More on GitHub →</a>
+            <span class="desc">Experiments, forks, and works in progress across the stack.</span>
+            <span class="lang">42 repos</span>
+          </li>
+        </ul>
       </section>
 
       <section id="skills">

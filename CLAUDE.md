@@ -21,6 +21,7 @@ index.html            Landing page: standalone, does not use a layout
 styles.css            All styles, with light and dark colors as variables on :root
 admin/index.html      Loads the CMS
 admin/config.yml      CMS fields and repo settings
+fonts/                IBM Plex Mono and Sans, self-hosted
 images/uploads/       Images uploaded through the CMS
 ```
 
@@ -32,6 +33,7 @@ images/uploads/       Images uploaded through the CMS
 - Only use plugins GitHub Pages supports; others are ignored by its build.
 - Add new non-site Markdown files to `exclude` in `_config.yml`, or GitHub Pages publishes them.
 - Escape front matter values in templates with `| escape`.
+- Look: monospace headings, thin rules, compact dated lists, square corners. No cards or shadows.
 - Use vanilla CSS and the existing variables. No JavaScript framework or npm.
 - The CMS version in `admin/index.html` is pinned with an integrity hash, because that page handles a
   token with write access. Change the version and hash together, and never commit a token.

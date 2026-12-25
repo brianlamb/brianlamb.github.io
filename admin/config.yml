@@ -26,6 +26,6 @@ collections:
       - { name: title, label: Title, widget: string }
       - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false, default: '{{now}}', hint: Posts dated in the future stay hidden until a push after that date. }
       - { name: published, label: Published, widget: boolean, default: false, hint: Off keeps it hidden from the site. The file is still visible in the public GitHub repo. }
-      - { name: description, label: Summary, widget: string, required: false, hint: One sentence for the blog list and link previews. }
+      - { name: description, label: Summary, widget: string, required: false, hint: One sentence for search results and link previews. }
       - { name: tags, label: Tags, widget: list, required: false }
       - { name: body, label: Body, widget: markdown }
